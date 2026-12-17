@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: julsida
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: julsida
+  template:
+    metadata:
+      labels:
+        app: julsida
+    spec:
+      containers:
+        - name: julsida
+          image: julsida:latest
+          ports:
+            - containerPort: 8090
+          env:
+            - name: FAVORITE_1
+              value: "Stefan"
+            - name: FAVORITE_2
+              value: "Lisa"
+            - name: FAVORITE_3
+              value: "Kalle"
+            - name: PORT
+              value: "8090"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8090
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8090
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: julsida
+spec:
+  selector:
+    app: julsida
+  ports:
+    - port: 80
+      targetPort: 8090
