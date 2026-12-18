@@ -89,7 +89,6 @@ jobs:
           cache-to: type=gha,mode=max
   deploy:
     needs: build
-    if: github.event_name != 'pull_request' && secrets.KUBECONFIG != ''
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
